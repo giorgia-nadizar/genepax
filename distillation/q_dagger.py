@@ -13,6 +13,7 @@ def compute_q_dagger_weights(
     q_value_estimator: Callable[[jax.Array, jax.Array], jax.Array],
     action_grid_size: int,
     batch_size: int,
+    action_indices: tuple[int, ...] | None = None,
 ) -> Tuple[jax.Array, jax.Array]:
     """Approximate expert-to-worst-action Q gaps.
 
@@ -20,8 +21,15 @@ def compute_q_dagger_weights(
     actions, a deterministic candidate set combines axis-aligned extremes
     with uniformly distributed joint actions.  This avoids the exponential
     cost of a Cartesian grid while preserving reproducibility.
+
+    When action_indices is supplied, vary only those action dimensions while
+    holding the others at their expert values. Expert actions remain full-sized.
     """
-    action_dimensions = expert_actions.shape[1]
+    if action_indices is not None:
+        if (not action_indices or len(set(action_indices)) != len(action_indices)
+                or any(i < 0 or i >= expert_actions.shape[1] for i in action_indices)):
+            raise ValueError('Action indices must be distinct valid action dimensions')
+    action_dimensions = expert_actions.shape[1] if action_indices is None else len(action_indices)
     if action_dimensions == 1:
         action_grid = jnp.linspace(-1.0, 1.0, action_grid_size)[:, None]
     else:
@@ -53,6 +61,11 @@ def compute_q_dagger_weights(
             observation_batch, action_grid_size, axis=0
         )
         tiled_actions = jnp.tile(action_grid, (len(observation_batch), 1))
+        if action_indices is not None:
+            # Hybrid policy: keep teacher-controlled actuators at teacher values.
+            tiled_actions = jnp.repeat(action_batch, action_grid_size, axis=0).at[
+                :, jnp.asarray(action_indices)
+            ].set(tiled_actions)
         grid_q = q_value_estimator(
             repeated_observations, tiled_actions
         ).reshape(len(observation_batch), action_grid_size)
