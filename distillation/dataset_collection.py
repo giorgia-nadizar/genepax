@@ -1,4 +1,4 @@
-"""Collection of deterministic SAC demonstrations for behavioral cloning."""
+"""Collection of deterministic teacher demonstrations for behavioral cloning."""
 
 import json
 from pathlib import Path
@@ -8,7 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 from brax import envs
 
-from distillation.networks.sac_utils import load_sac_actor
+from distillation.networks.teacher_utils import load_teacher_actor as load_sac_actor
 
 
 def generate_expert_dataset(
