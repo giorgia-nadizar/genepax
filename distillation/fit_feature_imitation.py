@@ -15,6 +15,7 @@ from genepax.evolution.evolution_metrics import custom_ga_metrics
 from genepax.evolution.genetic_algorithm_extra_scores import GeneticAlgorithmWithExtraScores
 from genepax.evolution.tournament_selector import TournamentSelector
 from genepax.gp.cartesian_genetic_programming import CGP
+from genepax.gp.ensemble_genetic_programming import EnsembleGP
 
 
 def sanitize_features(features: jax.Array) -> jax.Array:
@@ -123,8 +124,15 @@ def fit_feature_imitation(
     n_gens: int = 100,
     n_pop: int = 100,
     sample_weights: jax.Array | np.ndarray | None = None,
+    per_action: bool = False,
+    initial_genotypes: Genotype | None = None,
 ) -> Dict[str, Any]:
-    """Fit each candidate's readout on training data and evolve by action MSE."""
+    """Fit readouts and evolve by action MSE.
+
+    With per_action=True, each population member is a group of action-specific
+    graphs, evolved and selected as a whole. Each graph has a scalar regression
+    readout; the group fitness is negative mean action MSE. Budgets count groups.
+    """
     X, y = jnp.asarray(X, dtype=jnp.float32), jnp.asarray(y, dtype=jnp.float32)
     if X.ndim != 2 or y.ndim != 2 or len(X) != len(y) or len(X) < 2:
         raise ValueError("X and y must be aligned 2D arrays with at least two rows")
@@ -132,7 +140,7 @@ def fit_feature_imitation(
         raise ValueError("Training data must be finite")
     if X.shape[1] != cgp_structure.n_inputs or cgp_structure.n_custom_weights != (
         cgp_structure.n_outputs + 1
-    ) * y.shape[1]:
+    ) * (1 if per_action else y.shape[1]):
         raise ValueError("CGP dimensions do not match the training data/readout")
     if n_gens < 1 or n_pop < 1:
         raise ValueError("Generation and population counts must be positive")
@@ -146,6 +154,33 @@ def fit_feature_imitation(
 
     single_score = partial(_score_individual, X=X, y=y, cgp_structure=cgp_structure,
                            sample_weights=sample_weights)
+    initialize, mutate = cgp_structure.init, cgp_structure.mutate
+    if per_action:
+        n_actions = y.shape[1]
+        ensemble = EnsembleGP(n_outputs=n_actions, base_gp_model=cgp_structure)
+
+        def pack(graphs):
+            return {'actions': tuple(jax.tree.map(lambda x: x[i], graphs)
+                                     for i in range(n_actions))}
+
+        def stack(policy):
+            return jax.tree.map(lambda *xs: jnp.stack(xs), *policy['actions'])
+
+        def initialize(key):
+            return pack(ensemble.init(key))
+
+        def mutate(policy, key):
+            return pack(ensemble.mutate(stack(policy), key))
+
+        def single_score(policy):
+            def score_action(pair):
+                graph, target = pair
+                return _score_individual(graph, X=X, y=target, cgp_structure=cgp_structure,
+                                         sample_weights=sample_weights)
+            fitnesses, extra = jax.lax.map(score_action, (stack(policy), y.T[:, :, None]))
+            fitness = jnp.mean(fitnesses, axis=0)
+            return fitness, {'updated_params': pack(extra['updated_params']),
+                             'test_accuracy': fitness[0]}
 
     @jax.jit
     def score_population(
@@ -157,7 +192,7 @@ def fit_feature_imitation(
         return jax.lax.map(single_score, genotypes)
 
     emitter = CustomMixingEmitter(
-        mutation_fn=jax.jit(jax.vmap(cgp_structure.mutate, in_axes=(0, 0))),
+        mutation_fn=jax.jit(jax.vmap(mutate, in_axes=(0, 0))),
         variation_fn=None, variation_percentage=0, batch_size=n_pop,
         selector=TournamentSelector(tournament_size=min(3, n_pop)),
     )
@@ -169,7 +204,14 @@ def fit_feature_imitation(
         lamarckian=True,
     )
     key, init_key, ga_key = jax.random.split(jax.random.key(seed), 3)
-    initial = jax.jit(jax.vmap(cgp_structure.init))(jax.random.split(init_key, n_pop))
+    initial = jax.jit(jax.vmap(initialize))(jax.random.split(init_key, n_pop))
+    if initial_genotypes is not None:
+        if jax.tree.structure(initial_genotypes) != jax.tree.structure(initial):
+            raise ValueError('Warm-start population structure mismatch')
+        if any(a.shape != b.shape for a,b in zip(jax.tree.leaves(initial_genotypes),jax.tree.leaves(initial))):
+            raise ValueError('Warm-start population shape mismatch')
+        # ga.init reevaluates every graph and refits its readout on NEW labels.
+        initial = jax.tree.map(jnp.asarray, initial_genotypes)
     repertoire, state, _ = ga.init(initial, n_pop, ga_key)
     history = []
     for generation in range(n_gens):
