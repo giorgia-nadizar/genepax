@@ -6,7 +6,7 @@ import jax
 import jax.numpy as jnp
 
 from distillation.rollouts import masked_return, rollout, sanitize_action
-from distillation.policy_search.mixed_policy_scoring import (
+from policy_search.mixed_policy_scoring import (
     single_mixed_policy_multi_seed_scoring_fn,
 )
 
