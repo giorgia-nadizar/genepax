@@ -265,8 +265,9 @@ def _score_adam_population(
     adam_steps: int,
     adam_learning_rate: float,
     adam_batch_size: int,
+    gradient_optimizer: str = "adam",
 ) -> Tuple[jax.Array, Dict[str, Any]]:
-    """Optimize every individual's connection weights before scoring it."""
+    """Optimize every individual's enabled constants/weights before scoring it."""
     if linear_scaling:
         _, scaling_scores = _score_scaled_population(
             genotypes, key, X, y, cgp_structure,
@@ -275,9 +276,11 @@ def _score_adam_population(
         genotypes = scaling_scores["updated_params"]
     graph_weights = cgp_structure.get_weights(genotypes)
     if not graph_weights:
-        raise ValueError("Per-generation Adam requires trainable CGP weights")
+        raise ValueError("Per-generation gradient optimization requires trainable CGP weights")
     optimizer = optax.chain(
-        optax.clip_by_global_norm(1.0), optax.adam(adam_learning_rate)
+        optax.clip_by_global_norm(1.0),
+        (optax.sgd(adam_learning_rate) if gradient_optimizer == "sgd"
+         else optax.adam(adam_learning_rate))
     )
     optimizer_states = jax.vmap(optimizer.init)(graph_weights)
 
@@ -325,7 +328,9 @@ def _score_adam_population(
         single_step, in_axes=(0, 0, 0, None, None, None)
     )
     batch_size = min(adam_batch_size, len(X))
-    for _ in range(adam_steps):
+
+    def gradient_step(_, carry):
+        key, graph_weights, optimizer_states = carry
         key, batch_key = jax.random.split(key)
         indices = jax.random.randint(batch_key, (batch_size,), 0, len(X))
         graph_weights, optimizer_states, _ = batched_step(
@@ -336,6 +341,11 @@ def _score_adam_population(
             y[indices],
             sample_weights[indices],
         )
+        return key, graph_weights, optimizer_states
+
+    key, graph_weights, optimizer_states = jax.lax.fori_loop(
+        0, adam_steps, gradient_step, (key, graph_weights, optimizer_states)
+    )
     updated_genotypes = jax.vmap(
         cgp_structure.update_weights, in_axes=(0, 0)
     )(genotypes, graph_weights)
@@ -373,8 +383,13 @@ def fit_imitation_dataset(
     generation_adam_steps: int = 0,
     generation_adam_learning_rate: float = 1e-3,
     generation_adam_batch_size: int = 256,
+    gradient_optimizer: str = "adam",
 ) -> dict[str, Any]:
     """Fit CGP solely by expert-action MSE and return its final population."""
+    if gradient_optimizer not in {"adam", "sgd"}:
+        raise ValueError("gradient_optimizer must be adam or sgd")
+    if generation_adam_learning_rate <= 0 or generation_adam_batch_size <= 0:
+        raise ValueError("Gradient learning rate and batch size must be positive")
     if len(X) == 0:
         raise ValueError("Imitation fitting requires a non-empty dataset")
     finite_rows = jnp.all(jnp.isfinite(X), axis=-1) & jnp.all(
@@ -438,6 +453,7 @@ def fit_imitation_dataset(
             adam_steps=generation_adam_steps,
             adam_learning_rate=generation_adam_learning_rate,
             adam_batch_size=generation_adam_batch_size,
+            gradient_optimizer=gradient_optimizer,
         )
     else:
         scoring_fn = partial(
