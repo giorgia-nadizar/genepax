@@ -9,6 +9,8 @@ from brax.training.agents.sac import networks as sac_networks
 import jax
 import jax.numpy as jnp
 
+from distillation.networks.sac_architecture import make_sac_networks
+
 
 def _make_sac_network(model_config, preprocess_observations_fn):
     """Recreates the exact network architecture recorded in a checkpoint."""
@@ -33,7 +35,8 @@ def _make_sac_network(model_config, preprocess_observations_fn):
     except KeyError as error:
         raise ValueError(f"Unsupported checkpoint activation: {activation_name}") from error
 
-    return sac_networks.make_sac_networks(
+    return make_sac_networks(
+        q_hidden_layer_sizes=model_config.get("q_hidden_layer_sizes"),
         observation_size=model_config["observation_size"],
         action_size=model_config["action_size"],
         preprocess_observations_fn=preprocess_observations_fn,
@@ -51,6 +54,14 @@ def _make_sac_network(model_config, preprocess_observations_fn):
 def _unreplicate(tree):
     """Removes the leading pmap device axis saved in TrainingState."""
     return jax.tree_util.tree_map(lambda x: x[0], tree)
+
+
+def _restore_normalizer(saved):
+    """Orbax restores dataclasses as dicts; inference needs mean/std attributes."""
+    value = _unreplicate(saved)
+    if isinstance(value, dict) and 'mean' in value and 'std' in value:
+        return running_statistics.NestedMeanStd(mean=value['mean'], std=value['std'])
+    return value
 
 
 def load_sac_actor(checkpoint_path):
@@ -119,7 +130,7 @@ def load_sac_actor(checkpoint_path):
     # Extract policy parameters
     # ============================================================
 
-    normalizer_params = _unreplicate(training_state["normalizer_params"])
+    normalizer_params = _restore_normalizer(training_state["normalizer_params"])
     policy_params = _unreplicate(training_state["policy_params"])
 
     params = (
@@ -205,7 +216,7 @@ def load_q_value_estimator(
         )
     )
 
-    normalizer_params = _unreplicate(training_state["normalizer_params"])
+    normalizer_params = _restore_normalizer(training_state["normalizer_params"])
 
     if use_target:
         q_params = (

@@ -65,6 +65,7 @@ class TrainingState:
   alpha_optimizer_state: optax.OptState
   alpha_params: Params
   normalizer_params: running_statistics.RunningStatisticsState
+  agreement: Any = None
 
 
 def _unpmap(v):
@@ -152,6 +153,10 @@ def train(
         Callable[[base.System, jnp.ndarray], Tuple[base.System, base.System]]
     ] = None,
     restore_checkpoint_path: Optional[str] = None,
+    training_state_fn: Optional[Callable[[int, Metrics, TrainingState], None]] = None,
+    agreement_dataset: Optional[dict] = None,
+    agreement_update_fn: Optional[Callable[[int, Metrics, TrainingState], Optional[dict]]] = None,
+    agreement_batch_size: int = 256,
 ):
   """SAC training."""
   process_id = jax.process_index()
@@ -159,6 +164,10 @@ def train(
   if max_devices_per_host is not None:
     local_devices_to_use = min(local_devices_to_use, max_devices_per_host)
   device_count = local_devices_to_use * jax.process_count()
+  if agreement_update_fn is not None and agreement_dataset is None:
+    raise ValueError('An initial fixed-shape agreement dataset is required')
+  if agreement_dataset is not None and jax.process_count() != 1:
+    raise ValueError('Host CGP updates currently support a single host only')
   logging.info(
       'local_device_count: %s; total_device_count: %s',
       local_devices_to_use,
@@ -258,6 +267,9 @@ def train(
       discounting=discounting,
       action_size=action_size,
   )
+  if agreement_dataset is not None:
+    from distillation_experiments.student_regularization.cgp_agreement import make_agreement_actor_loss
+    actor_loss = make_agreement_actor_loss(actor_loss, sac_network, agreement_batch_size)
   alpha_update = gradients.gradient_update_fn(  # pytype: disable=wrong-arg-types  # jax-ndarray
       alpha_loss, alpha_optimizer, pmap_axis_name=_PMAP_AXIS_NAME
   )
@@ -265,7 +277,8 @@ def train(
       critic_loss, q_optimizer, pmap_axis_name=_PMAP_AXIS_NAME
   )
   actor_update = gradients.gradient_update_fn(  # pytype: disable=wrong-arg-types  # jax-ndarray
-      actor_loss, policy_optimizer, pmap_axis_name=_PMAP_AXIS_NAME
+      actor_loss, policy_optimizer, pmap_axis_name=_PMAP_AXIS_NAME,
+      has_aux=agreement_dataset is not None,
   )
 
   def sgd_step(
@@ -301,8 +314,12 @@ def train(
         alpha,
         transitions,
         key_actor,
+        *((training_state.agreement,) if agreement_dataset is not None else ()),
         optimizer_state=training_state.policy_optimizer_state,
     )
+    agreement_metrics = {}
+    if agreement_dataset is not None:
+      actor_loss, agreement_metrics = actor_loss
 
     new_target_q_params = jax.tree_util.tree_map(
         lambda x, y: x * (1 - tau) + y * tau,
@@ -315,6 +332,7 @@ def train(
         'actor_loss': actor_loss,
         'alpha_loss': alpha_loss,
         'alpha': jnp.exp(alpha_params),
+        **agreement_metrics,
     }
 
     new_training_state = TrainingState(
@@ -328,6 +346,7 @@ def train(
         alpha_optimizer_state=alpha_optimizer_state,
         alpha_params=alpha_params,
         normalizer_params=training_state.normalizer_params,
+        agreement=training_state.agreement,
     )
     return (new_training_state, key), metrics
 
@@ -498,6 +517,28 @@ def train(
   )
   del global_key
 
+  def set_agreement(state, dataset):
+    expected = {'observations', 'actions', 'beta'}
+    if set(dataset) != expected:
+      raise ValueError('Agreement dataset must contain observations, actions, beta')
+    values = {name: np.asarray(value, dtype=np.float32) for name, value in dataset.items()}
+    if (values['observations'].ndim != 2 or len(values['observations']) < 1
+        or values['observations'].shape[1] != obs_size
+        or values['actions'].shape != (len(values['observations']), action_size)
+        or values['beta'].shape != () or values['beta'] < 0
+        or not all(np.isfinite(value).all() for value in values.values())):
+      raise ValueError('Invalid agreement dataset shapes or values')
+    if state.agreement is not None:
+      for name, value in values.items():
+        if state.agreement[name].shape[1:] != value.shape:
+          raise ValueError('Agreement dataset shapes must remain fixed across rounds')
+    sharding = jax.tree.leaves(state.policy_params)[0].sharding
+    replicated = jax.tree.map(lambda x: jax.device_put(np.stack([x] * local_devices_to_use), sharding), values)
+    return state.replace(agreement=replicated)
+
+  if agreement_dataset is not None:
+    training_state = set_agreement(training_state, agreement_dataset)
+
   if restore_checkpoint_path is not None:
     params = checkpoint.load(restore_checkpoint_path)
     training_state = training_state.replace(  # pyrefly: ignore[missing-attribute]
@@ -553,6 +594,8 @@ def train(
     )
     logging.info(metrics)
     progress_fn(0, metrics)
+    if training_state_fn is not None:
+      training_state_fn(0, metrics, training_state)
 
   # Create and initialize the replay buffer.
   t = time.time()
@@ -594,6 +637,12 @@ def train(
       )
       logging.info(metrics)
       progress_fn(current_step, metrics)
+      if training_state_fn is not None:
+        training_state_fn(current_step, metrics, training_state)
+      if agreement_update_fn is not None:
+        updated = agreement_update_fn(current_step, metrics, training_state)
+        if updated is not None:
+          training_state = set_agreement(training_state, updated)
 
   total_steps = current_step
   if not total_steps >= num_timesteps:
