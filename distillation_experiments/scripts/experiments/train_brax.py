@@ -9,6 +9,7 @@ from brax import envs
 from brax.training.agents.sac import networks as sac_networks
 
 from distillation.networks.sac_agent import train as sac_train
+from distillation.networks.sac_architecture import make_sac_networks
 
 COMMON_CONFIG = {
     "environment": {
@@ -45,6 +46,16 @@ COMMON_CONFIG = {
 
 # Only values that differ from COMMON_CONFIG belong here.
 ENVIRONMENT_OVERRIDES = {
+    "swimmer": {
+        "sac": {"grad_updates_per_step": 32},
+        "training": {"num_timesteps": 4_000_000, "num_envs": 64, "num_evals": 40},
+    },
+    "reacher": {
+        # Use the standard short reaching task rather than a locomotion horizon.
+        "environment": {"episode_length": 50},
+        "sac": {"grad_updates_per_step": 32},
+        "training": {"num_timesteps": 1_000_000, "num_envs": 64, "num_evals": 40},
+    },
     "halfcheetah": {
         "sac": {"grad_updates_per_step": 16},
         "training": {
@@ -118,7 +129,8 @@ def make_network_factory(network_config):
         ) from error
 
     return partial(
-        sac_networks.make_sac_networks,
+        make_sac_networks,
+        q_hidden_layer_sizes=network_config.get("q_hidden_layer_sizes"),
         hidden_layer_sizes=tuple(network_config["hidden_layer_sizes"]),
         activation=activation,
         policy_network_layer_norm=network_config[
