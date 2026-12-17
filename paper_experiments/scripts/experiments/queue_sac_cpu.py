@@ -17,8 +17,8 @@ ENVS = ('inverted_pendulum', 'inverted_double_pendulum', 'hopper',
         'walker2d_v5_friction', 'halfcheetah', 'reacher', 'swimmer', 'pusher', 'ant')
 
 
-def physical_cpus():
-    """One allowed logical CPU per physical core, respecting inherited affinity."""
+def cpu_groups():
+    """Allowed hardware threads grouped by reported physical core."""
     cores = {}
     for cpu in sorted(os.sched_getaffinity(0)):
         topology = Path(f'/sys/devices/system/cpu/cpu{cpu}/topology')
@@ -27,8 +27,19 @@ def physical_cpus():
                         for name in ('physical_package_id', 'core_id'))
         except OSError:
             key = (str(cpu),)
-        cores.setdefault(key, cpu)
+        cores.setdefault(key, []).append(cpu)
     return list(cores.values())
+
+
+def physical_cpus():
+    """One allowed logical CPU per physical core, respecting inherited affinity."""
+    return [group[0] for group in cpu_groups()]
+
+
+def include_siblings(slots, groups):
+    """Expand each core allocation without sharing a core across workers."""
+    by_representative = {group[0]: group for group in groups}
+    return [[thread for cpu in slot for thread in by_representative[cpu]] for slot in slots]
 
 
 def allocate(cpus, cores_per_worker, workers):
@@ -75,6 +86,8 @@ def main():
     parser.add_argument('--environments', choices=ENVS, nargs='+', default=list(ENVS))
     parser.add_argument('--cores', type=int, default=36, help='Maximum physical cores to use')
     parser.add_argument('--cores-per-worker', type=int, default=4)
+    parser.add_argument('--use-smt', action='store_true',
+                        help='Use every allowed hardware thread of each allocated physical core; core counts remain physical')
     parser.add_argument('--workers', type=int, default=9, help='Maximum concurrent environment/seed jobs')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--smoke', action='store_true', help='Tiny end-to-end runs, in separate smoke output')
@@ -99,12 +112,14 @@ def main():
     if args.smoke:
         root = root / 'smoke'
     slots = allocate(physical_cpus()[:args.cores], args.cores_per_worker, args.workers)
+    if args.use_smt:
+        slots = include_siblings(slots, cpu_groups())
     queue = jobs(args.environments, args.seeds, args.architecture, root)
     configs = {env: {name: hashlib.sha256((CONFIGS / env / name).read_bytes()).hexdigest()
                     for name in ('model_config.json', 'training_config.json')}
                for env in args.environments}
     identity = dict(jobs=queue, smoke=args.smoke, configuration_hashes=configs)
-    plan = dict(**identity, cpu_slots=slots, workers=len(slots), output=str(root))
+    plan = dict(**identity, cpu_slots=slots, workers=len(slots), use_smt=args.use_smt, output=str(root))
     print(json.dumps(plan, indent=2), flush=True)
     if not args.run:
         return
