@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "cpu",
+  "devices": [
+    "cpu:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/configs/compact_sac_cpu/ant",
+  "source_config_sha256": {
+    "model_config.json": "be561baacdfcaee18d8ebcfc0f4f81195ceee99b16dce75b4927c136be637849",
+    "training_config.json": "0d143e5caa6d7ef26a4ba788f6787d7f03c8be42522ee0355eb817fb4ace2ea9"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "cpu",
+  "devices": [
+    "cpu:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/configs/compact_sac_cpu/reacher",
+  "source_config_sha256": {
+    "model_config.json": "7dbabb6a4618cced1fe3cf4adc5a048de2fb6875450467a35f44fe68a59ec45c",
+    "training_config.json": "2b151791c35db5cf55339fb2b20a53d74d4a6e4789f160a88198de0896dc4fd9"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

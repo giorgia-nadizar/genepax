@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "cpu",
+  "devices": [
+    "cpu:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/configs/compact_sac_cpu/inverted_double_pendulum",
+  "source_config_sha256": {
+    "model_config.json": "51af58e1a5aaaad1fa52ab78cd6bff9975f512e64462d99dcf20fe98a804ea67",
+    "training_config.json": "b6d278cb302448becfe0c4770b1c92050cbdca090795aa918f5cb8352b7e4db7"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}
