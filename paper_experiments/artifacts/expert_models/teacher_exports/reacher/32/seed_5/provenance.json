@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/sac_actor32_suite_20261215/runs/reacher/final",
+  "source_config_sha256": {
+    "model_config.json": "b800a000645d4e099c408cabbb05bf5fa28d811da5aec4e8f367f819f0ce4bcd",
+    "training_config.json": "fd616aad1baad791b99b0fec90398ff21bea4a8f4e42f274eac3f268a90be323"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

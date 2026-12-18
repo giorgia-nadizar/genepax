@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/small_sac_teachers_20261214/runs/ant/final",
+  "source_config_sha256": {
+    "model_config.json": "08fdf13197d9fa0e6ca4ea0a3e134cef2ff080a0ac9a2e2f8b9af9c755eacfcf",
+    "training_config.json": "c495f7aa6b89fe3e8946d68ab92e7c7272d9b51a17b724403426f6f88f648084"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

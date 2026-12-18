@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/hopper/final",
+  "source_config_sha256": {
+    "model_config.json": "5f98860483f3f826a346af6f767a042919f4479c2545b56ac4b6d7b0a5d586e7",
+    "training_config.json": "722f539aa360afe414170e873f091e250669c90f018b6d2c63ed7ba7289bb6c1"
+  },
+  "rationale": "Reuse selected teacher training settings and effective activation; change actor hidden layers to [32]; preserve normalization and use separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

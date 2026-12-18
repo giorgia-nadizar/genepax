@@ -1,0 +1,23 @@
+{
+  "algorithm": "sac",
+  "env_name": "walker2d_v5_friction",
+  "backend": "generalized",
+  "observation_size": 17,
+  "action_size": 6,
+  "network_factory_configured": true,
+  "activation": "relu",
+  "distribution_type": "tanh_normal",
+  "noise_std_type": "scalar",
+  "init_noise_std": 1.0,
+  "state_dependent_std": false,
+  "policy_network_layer_norm": false,
+  "q_network_layer_norm": false,
+  "normalize_observations": false,
+  "hidden_layer_sizes": [
+    32
+  ],
+  "q_hidden_layer_sizes": [
+    256,
+    256
+  ]
+}

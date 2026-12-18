@@ -1,0 +1,21 @@
+{
+  "env_name": "ant",
+  "backend": "generalized",
+  "num_timesteps": 5000000,
+  "episode_length": 1000,
+  "num_envs": 64,
+  "num_eval_envs": 16,
+  "learning_rate": 0.0003,
+  "discounting": 0.99,
+  "batch_size": 256,
+  "tau": 0.005,
+  "min_replay_size": 10000,
+  "max_replay_size": 1000000,
+  "grad_updates_per_step": 32,
+  "num_evals": 41,
+  "seed": 1,
+  "reward_scaling": 1.0,
+  "action_repeat": 1,
+  "deterministic_eval": true,
+  "max_devices_per_host": 1
+}

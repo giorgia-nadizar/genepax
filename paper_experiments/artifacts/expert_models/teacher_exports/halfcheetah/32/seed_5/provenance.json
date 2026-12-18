@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/sac_actor32_suite_20261215/runs/halfcheetah/final",
+  "source_config_sha256": {
+    "model_config.json": "e7c2ad764c9649a53883e1764e19a4f938fb0d894a3acc799a5feec5f85e37e8",
+    "training_config.json": "fbbf94b2e2b0f385d78f4fa52d29c454f4275fa8e2b8cecdc643d223bac9f14a"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

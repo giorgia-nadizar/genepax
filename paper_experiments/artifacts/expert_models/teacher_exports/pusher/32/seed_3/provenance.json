@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/small_sac_teachers_20261214/runs/pusher/final",
+  "source_config_sha256": {
+    "model_config.json": "4c8e8bd108e55e4711a7d0709748c76f7985fcaa54a01a4d2e90a52adbfad059",
+    "training_config.json": "a924664c18e444dc213e781be0de5b1a4b1fa881748c99a69d3f2c9deb03b59a"
+  },
+  "rationale": "Reuse selected teacher training settings and effective activation; change actor hidden layers to [32]; preserve normalization and use separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

@@ -1,0 +1,21 @@
+{
+  "backend": "generalized",
+  "batch_size": 256,
+  "deterministic_eval": true,
+  "discounting": 0.99,
+  "env_name": "reacher",
+  "episode_length": 50,
+  "grad_updates_per_step": 32,
+  "learning_rate": 0.0001,
+  "max_replay_size": 1000000,
+  "min_replay_size": 10000,
+  "num_envs": 64,
+  "num_eval_envs": 16,
+  "num_evals": 40,
+  "num_timesteps": 1000000,
+  "seed": 0,
+  "tau": 0.005,
+  "max_devices_per_host": 1,
+  "action_repeat": 1,
+  "reward_scaling": 1.0
+}

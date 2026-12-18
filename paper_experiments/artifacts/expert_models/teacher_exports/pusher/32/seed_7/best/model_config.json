@@ -1,0 +1,23 @@
+{
+  "action_size": 7,
+  "activation": "swish",
+  "algorithm": "sac",
+  "backend": "generalized",
+  "distribution_type": "tanh_normal",
+  "env_name": "pusher",
+  "hidden_layer_sizes": [
+    32
+  ],
+  "init_noise_std": 1.0,
+  "network_factory_configured": true,
+  "noise_std_type": "scalar",
+  "normalize_observations": true,
+  "observation_size": 23,
+  "policy_network_layer_norm": false,
+  "q_hidden_layer_sizes": [
+    256,
+    256
+  ],
+  "q_network_layer_norm": false,
+  "state_dependent_std": false
+}

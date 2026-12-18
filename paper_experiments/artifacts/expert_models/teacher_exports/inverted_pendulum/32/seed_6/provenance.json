@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/sac_actor32_suite_20261215/runs/inverted_pendulum/final",
+  "source_config_sha256": {
+    "model_config.json": "b66b67772c08f32e1ea3307da49953a3d40a2ea6666ea4aa2cd89cbb14b58488",
+    "training_config.json": "f6f9e4481e1e70d5a7c04b66ad0d4aeceafadefe93041dc804cfb31410b35831"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

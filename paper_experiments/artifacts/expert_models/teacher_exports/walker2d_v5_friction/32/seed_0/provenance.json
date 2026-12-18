@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/walker2d_v5_actor32_20261204/final",
+  "source_config_sha256": {
+    "model_config.json": "9971af203108b29b715c5aa96874bb7a29b98477f1c36b482e83001185371ef6",
+    "training_config.json": "8b3ad1948615926b6ba3b496641b67663dd3342ef782cd5810be195e052d5bd4"
+  },
+  "rationale": "Reuse selected teacher training settings and effective activation; change actor hidden layers to [32]; preserve normalization and use separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

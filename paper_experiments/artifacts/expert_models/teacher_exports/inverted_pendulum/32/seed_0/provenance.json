@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/inverted_pendulum/final",
+  "source_config_sha256": {
+    "model_config.json": "5ae7b9caef2dad192b0ec97ae481c3ea2f9e6f47d78f9de01575c5ac10d5e313",
+    "training_config.json": "c02091662f88e892ebbc2df8626101c23b0212d8cda3f293281528ce61fffb20"
+  },
+  "rationale": "Reuse selected teacher training settings and effective activation; change actor hidden layers to [32]; preserve normalization and use separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/reacher_sac_seed0_20261002/final",
+  "source_config_sha256": {
+    "model_config.json": "3b68e2ef3ee64ee88851636db368e00daa94c9ecd25e7dd197efb6d68d97a074",
+    "training_config.json": "535f7007b6e8da564891cba195aec864db2f5986d0bacee59ab89362e542188e"
+  },
+  "rationale": "Reuse selected teacher training settings and effective activation; change actor hidden layers to [32]; preserve normalization and use separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

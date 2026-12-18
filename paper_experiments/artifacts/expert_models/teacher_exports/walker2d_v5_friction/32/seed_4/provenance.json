@@ -1,0 +1,18 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "platform": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "initialization": "Random, from scratch; source checkpoints supply configurations only",
+  "reward_modified": false,
+  "source_configuration": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/sac_actor32_suite_20261215/runs/walker2d_v5_friction/final",
+  "source_config_sha256": {
+    "model_config.json": "87bad4beb374cb2f1c0fef82b550653bc693a3af0814cd93d31131dfccc878f8",
+    "training_config.json": "33f92e6edffc2874f41d25cf8e98a203fe2ecaae02ba5f051b26ae540063ecde"
+  },
+  "rationale": "Reuse source training settings and effective activation; actor layers recorded in model_config; preserve normalization and separate 256x256 twin Q critics",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

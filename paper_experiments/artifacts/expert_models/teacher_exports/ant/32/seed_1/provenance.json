@@ -1,0 +1,13 @@
+{
+  "jax_version": "0.10.2",
+  "brax_version": "0.14.2",
+  "smoke": false,
+  "initialization": "Random, from scratch; no PPO warm start",
+  "reward_modified": false,
+  "sources": [
+    "https://github.com/google/brax/blob/main/datasets/README.md",
+    "https://github.com/google/brax/blob/main/notebooks/training.ipynb"
+  ],
+  "rationale": "Small actor matched to successful PPO; separate 256x256 twin Q critics, automatic entropy tuning, normalized observations; SAC pilot settings, not a published tuned preset for these three environments",
+  "selection": "Best deterministic training evaluation; full budget; best and final tested separately"
+}

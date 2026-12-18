@@ -1,0 +1,21 @@
+{
+  "source_training_config": "/home/gnadizar/PycharmProjects/genepax/distillation_experiments/artifacts/expert_models/walker2d/final/training_config.json",
+  "architecture_note": "Legacy actual architecture is ReLU; explicit actor/critic sizes override the baseline when supplied",
+  "actor_hidden_sizes": [
+    16,
+    16
+  ],
+  "critic_hidden_sizes": [
+    256,
+    256
+  ],
+  "environment_xml": "/home/gnadizar/PycharmProjects/genepax/distillation/assets/walker2d_v5_friction.xml",
+  "xml_sha256": "6a8fc2d7700ed9109082503f0907fcc42124afd76508f795d1ce3f4b401938b7",
+  "foot_sliding_friction": [
+    1.9,
+    1.9
+  ],
+  "jax_version": "0.10.2",
+  "platform": "gpu",
+  "smoke": false
+}
