@@ -64,6 +64,22 @@ def _restore_normalizer(saved):
     return value
 
 
+def _load_training_state(checkpoint_path):
+    """Portable inference exports have no saved device topology or optimizer."""
+    portable = checkpoint_path / 'inference.msgpack'
+    if portable.exists():
+        from flax.serialization import msgpack_restore
+        payload = msgpack_restore(portable.read_bytes())
+        if payload.get('schema_version') != 1:
+            raise ValueError('Unsupported portable SAC checkpoint schema')
+        state = payload['state']
+        required = {'policy_params', 'q_params', 'target_q_params', 'normalizer_params'}
+        if not required.issubset(state):
+            raise ValueError('Incomplete portable SAC inference state')
+        return state
+    return ocp.PyTreeCheckpointer().restore(str(checkpoint_path / 'training_state'))
+
+
 def load_sac_actor(checkpoint_path):
     """
     Load a saved SAC teacher.
@@ -120,11 +136,7 @@ def load_sac_actor(checkpoint_path):
     # Load Orbax TrainingState
     # ============================================================
 
-    checkpointer = ocp.PyTreeCheckpointer()
-
-    training_state = checkpointer.restore(
-        str(checkpoint_path / "training_state")
-    )
+    training_state = _load_training_state(checkpoint_path)
 
     # ============================================================
     # Extract policy parameters
@@ -203,18 +215,7 @@ def load_q_value_estimator(
 
     sac_network = _make_sac_network(model_config, normalize_fn)
 
-    checkpointer = (
-        ocp.PyTreeCheckpointer()
-    )
-
-    training_state = (
-        checkpointer.restore(
-            str(
-                checkpoint_path
-                / "training_state"
-            )
-        )
-    )
+    training_state = _load_training_state(checkpoint_path)
 
     normalizer_params = _restore_normalizer(training_state["normalizer_params"])
 
