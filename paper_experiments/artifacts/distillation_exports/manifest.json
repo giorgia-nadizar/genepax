@@ -1400,53 +1400,103 @@
       "student_seed": 1,
       "algorithm": "uniform DAgger",
       "teacher": "../expert_models/teacher_exports/hopper/32/seed_6/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/ant/16x16/teacher_seed_1/student_seed_1",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "ant",
+      "architecture": "16x16",
+      "teacher_seed": 1,
+      "student_seed": 1,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/ant/16x16/seed_1/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/ant/32/teacher_seed_1/student_seed_1",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "ant",
+      "architecture": "32",
+      "teacher_seed": 1,
+      "student_seed": 1,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/ant/32/seed_1/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/hopper/32/teacher_seed_0/student_seed_2",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "hopper",
+      "architecture": "32",
+      "teacher_seed": 0,
+      "student_seed": 2,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/hopper/32/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/inverted_double_pendulum/16x16/teacher_seed_0/student_seed_2",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "inverted_double_pendulum",
+      "architecture": "16x16",
+      "teacher_seed": 0,
+      "student_seed": 2,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/inverted_double_pendulum/16x16/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/inverted_double_pendulum/32/teacher_seed_0/student_seed_2",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "inverted_double_pendulum",
+      "architecture": "32",
+      "teacher_seed": 0,
+      "student_seed": 2,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/inverted_double_pendulum/32/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/inverted_pendulum/16x16/teacher_seed_0/student_seed_2",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "inverted_pendulum",
+      "architecture": "16x16",
+      "teacher_seed": 0,
+      "student_seed": 2,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/inverted_pendulum/16x16/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/inverted_pendulum/32/teacher_seed_0/student_seed_2",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "inverted_pendulum",
+      "architecture": "32",
+      "teacher_seed": 0,
+      "student_seed": 2,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/inverted_pendulum/32/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/pusher/16x16/teacher_seed_3/student_seed_1",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "pusher",
+      "architecture": "16x16",
+      "teacher_seed": 3,
+      "student_seed": 1,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/pusher/16x16/seed_3/best"
     }
   ],
   "skipped": [
     {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_actor32_five_students/ant/32/teacher_seed_7/student_seed_0",
+      "source": "/home/gnadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_original_teacher_extra_students/hopper/16x16/seed_2",
       "status": "running",
       "smoke": false
     },
     {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_actor32_five_students/hopper/32/teacher_seed_7/student_seed_1",
-      "status": "running",
-      "smoke": false
+      "source": "/home/gnadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_uniform_seed0/smoke/hopper/32/seed_0",
+      "status": "complete",
+      "smoke": true
     },
     {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_actor32_five_students/walker2d_v5_friction/32/teacher_seed_4/student_seed_1",
-      "status": "running",
-      "smoke": false
-    },
-    {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_actor32_five_students/walker2d_v5_friction/32/teacher_seed_5/student_seed_1",
-      "status": "running",
-      "smoke": false
-    },
-    {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_five_students/ant/16x16/teacher_seed_5/student_seed_1",
-      "status": "running",
-      "smoke": false
-    },
-    {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_five_students/ant/16x16/teacher_seed_6/student_seed_1",
-      "status": "running",
-      "smoke": false
-    },
-    {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_five_students/ant/16x16/teacher_seed_7/student_seed_1",
-      "status": "running",
-      "smoke": false
-    },
-    {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_five_students/halfcheetah/16x16/teacher_seed_6/student_seed_1",
-      "status": "running",
-      "smoke": false
-    },
-    {
-      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_five_students/halfcheetah/16x16/teacher_seed_7/student_seed_1",
-      "status": "running",
-      "smoke": false
+      "source": "/home/gnadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_uniform_seed0/smoke_refinement/hopper/32/seed_0",
+      "status": "complete",
+      "smoke": true
     }
   ]
 }
