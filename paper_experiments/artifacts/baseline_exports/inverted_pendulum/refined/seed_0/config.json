@@ -1,0 +1,17 @@
+{
+  "environment": "inverted_pendulum",
+  "horizon": 1000,
+  "rl_training_steps": 501376,
+  "bootstrap_max_observed": 60000,
+  "dagger_max_steps": 11180000,
+  "cma_max_steps": 65800000,
+  "nested_phase_budget": 11741376,
+  "total_search_budget": 77541376,
+  "bootstrap_observations": 20,
+  "bootstrap_source": "compact_cpu_five_students/inverted_pendulum/16x16/teacher_seed_4/student_seed_0",
+  "seed": 0,
+  "method": "nested",
+  "target": 1000.0,
+  "target_source": "inverted_pendulum/32/seed_7",
+  "smoke": false
+}
