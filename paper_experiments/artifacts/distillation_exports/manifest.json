@@ -2930,7 +2930,63 @@
       "student_seed": 2,
       "algorithm": "uniform DAgger",
       "teacher": "../expert_models/teacher_exports/walker2d_v5_friction/32/seed_6/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/halfcheetah/16x16/teacher_seed_0/student_seed_3",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "halfcheetah",
+      "architecture": "16x16",
+      "teacher_seed": 0,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/halfcheetah/16x16/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/halfcheetah/32/teacher_seed_0/student_seed_3",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "halfcheetah",
+      "architecture": "32",
+      "teacher_seed": 0,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/halfcheetah/32/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/reacher/16x16/teacher_seed_0/student_seed_3",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "reacher",
+      "architecture": "16x16",
+      "teacher_seed": 0,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/reacher/16x16/seed_0/best"
+    },
+    {
+      "run": "compact_original_teacher_extra_students/reacher/32/teacher_seed_0/student_seed_3",
+      "suite": "compact_original_teacher_extra_students",
+      "environment": "reacher",
+      "architecture": "32",
+      "teacher_seed": 0,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/reacher/32/seed_0/best"
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "source": "/home/gnadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_original_teacher_extra_students/swimmer/32/seed_3",
+      "status": "running",
+      "smoke": false
+    },
+    {
+      "source": "/home/gnadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_uniform_seed0/smoke/hopper/32/seed_0",
+      "status": "complete",
+      "smoke": true
+    },
+    {
+      "source": "/home/gnadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_uniform_seed0/smoke_refinement/hopper/32/seed_0",
+      "status": "complete",
+      "smoke": true
+    }
+  ]
 }
