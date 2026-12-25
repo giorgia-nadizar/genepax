@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "source_run": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_five_students/inverted_pendulum/16x16/teacher_seed_5/student_seed_4",
+  "path_base": "All rewritten paths are relative to this run directory",
+  "teacher": "../../../../../../expert_models/teacher_exports/inverted_pendulum/16x16/seed_5/best",
+  "files": {
+    "bootstrap_batches/0000.npz": {
+      "sha256": "b868911e33799a39ead33c005c5441a7a48b9546743cddf69a4e8b816d2ecc5e",
+      "bytes": 140581
+    },
+    "bootstrap_batches/0001.npz": {
+      "sha256": "795f333109701af34abfac7a3b22261939aaa0ac2792f0d144826eea59bcbf10",
+      "bytes": 142329
+    },
+    "bootstrap_batches/0002.npz": {
+      "sha256": "5889045817dfaac15b07490c861e83f8209cbc9a094e1e87ea8eae222bc602e0",
+      "bytes": 141510
+    },
+    "bootstrap_batches/0003.npz": {
+      "sha256": "901933af3f3be2c6405219d5360d8143be10d2060258d3a66cec12b056ed1870",
+      "bytes": 144756
+    },
+    "bootstrap_batches/0004.npz": {
+      "sha256": "05a62aefee7f85ead277710cf7d240c3c9bd5524624b9c99f5aedb2fdc5a1b9d",
+      "bytes": 141721
+    },
+    "bootstrap_batches/0005.npz": {
+      "sha256": "bc4b4e4f9d231c45f76993d415049e5621c437588fef110d66ad561f55d793f3",
+      "bytes": 142391
+    },
+    "config.json": {
+      "sha256": "cecd9385e657d5c1930b7d6df7be90781942b5c1ce3ab48cb3f2840f380a6383",
+      "bytes": 1225
+    },
+    "dagger/iteration_0/fit.pickle": {
+      "sha256": "6d08ec0d9da98b59b694a329a2d1673c914734c41fb6f8fc4743d47b6c1ddd97",
+      "bytes": 200711
+    },
+    "dagger/iteration_0/individual.pickle": {
+      "sha256": "cd43adfb16cecb4eb7fb90be111b39b866a6b1be093560ec89d55cb0623643fd",
+      "bytes": 2583
+    },
+    "dagger/iteration_0/population_evaluation.npz": {
+      "sha256": "7bd06d28a72f46ac1c355f8fdf615d3cb775b9ac08797bda91b61fc23a297c90",
+      "bytes": 1063
+    },
+    "dagger/iteration_0/summary.json": {
+      "sha256": "9a89a2cac5cfdac759ab34178f4dbbf0c4c2dacc27200214cbab1f9df501874d",
+      "bytes": 1569
+    },
+    "dagger_progress.json": {
+      "sha256": "03cb92110d03f97461705339e6975a79a1f243d6cc03f30159e699a0b264df95",
+      "bytes": 3888
+    },
+    "final_evaluation.json": {
+      "sha256": "c8aed71cead4ada0a2aecf7374edb5a0d01ab7a2503aed1f3ed47f69c1f196fa",
+      "bytes": 6507
+    },
+    "individual.pickle": {
+      "sha256": "cd43adfb16cecb4eb7fb90be111b39b866a6b1be093560ec89d55cb0623643fd",
+      "bytes": 2583
+    },
+    "initial_dataset.npz": {
+      "sha256": "a6a94dacd9872955f2fa81f7c0ffca43c4424f8de19cef1c3e061dffea519544",
+      "bytes": 151023
+    },
+    "interactions.jsonl": {
+      "sha256": "d3c539c9ded96ee668db38a63d4cfbae6e0a81bd3516e22ce859705ded97adfe",
+      "bytes": 1264
+    },
+    "runtime.json": {
+      "sha256": "a8243ddab2e08c4c2d12b51e439dc877a8a6626e41eb51ff5f367ffb1a0bc751",
+      "bytes": 229
+    },
+    "selected_source.json": {
+      "sha256": "9a89a2cac5cfdac759ab34178f4dbbf0c4c2dacc27200214cbab1f9df501874d",
+      "bytes": 1569
+    },
+    "status.json": {
+      "sha256": "b46473bef3d303c160828e73c83705da65dcf2e7ed727e9de31423176bc47cb9",
+      "bytes": 7752
+    },
+    "teacher_evaluation.json": {
+      "sha256": "645dfd5ff1a1e6e07d9ba488fd7ba73bff4dd214237d393b90f637f95df65065",
+      "bytes": 5185
+    }
+  },
+  "omitted": [
+    "worker.log"
+  ],
+  "source_files": {
+    "bootstrap_batches/0000.npz": {
+      "sha256": "b868911e33799a39ead33c005c5441a7a48b9546743cddf69a4e8b816d2ecc5e",
+      "bytes": 140581
+    },
+    "bootstrap_batches/0001.npz": {
+      "sha256": "795f333109701af34abfac7a3b22261939aaa0ac2792f0d144826eea59bcbf10",
+      "bytes": 142329
+    },
+    "bootstrap_batches/0002.npz": {
+      "sha256": "5889045817dfaac15b07490c861e83f8209cbc9a094e1e87ea8eae222bc602e0",
+      "bytes": 141510
+    },
+    "bootstrap_batches/0003.npz": {
+      "sha256": "901933af3f3be2c6405219d5360d8143be10d2060258d3a66cec12b056ed1870",
+      "bytes": 144756
+    },
+    "bootstrap_batches/0004.npz": {
+      "sha256": "05a62aefee7f85ead277710cf7d240c3c9bd5524624b9c99f5aedb2fdc5a1b9d",
+      "bytes": 141721
+    },
+    "bootstrap_batches/0005.npz": {
+      "sha256": "bc4b4e4f9d231c45f76993d415049e5621c437588fef110d66ad561f55d793f3",
+      "bytes": 142391
+    },
+    "config.json": {
+      "sha256": "107266063f5cc7b45f52dbe240803b2d368ffc63cdf09cc948e149d65c42fdba",
+      "bytes": 1310
+    },
+    "dagger/iteration_0/fit.pickle": {
+      "sha256": "6d08ec0d9da98b59b694a329a2d1673c914734c41fb6f8fc4743d47b6c1ddd97",
+      "bytes": 200711
+    },
+    "dagger/iteration_0/individual.pickle": {
+      "sha256": "cd43adfb16cecb4eb7fb90be111b39b866a6b1be093560ec89d55cb0623643fd",
+      "bytes": 2583
+    },
+    "dagger/iteration_0/population_evaluation.npz": {
+      "sha256": "7bd06d28a72f46ac1c355f8fdf615d3cb775b9ac08797bda91b61fc23a297c90",
+      "bytes": 1063
+    },
+    "dagger/iteration_0/summary.json": {
+      "sha256": "c96edf67664c6cb734cdbfa2522fe74ef21f38807458ba2db9d24136f29b25b9",
+      "bytes": 1735
+    },
+    "dagger_progress.json": {
+      "sha256": "fae30bceb7070e5d437a5a125b0359aa0200c02ead94ca1d4f66256b04a1381f",
+      "bytes": 4220
+    },
+    "final_evaluation.json": {
+      "sha256": "c8aed71cead4ada0a2aecf7374edb5a0d01ab7a2503aed1f3ed47f69c1f196fa",
+      "bytes": 6507
+    },
+    "individual.pickle": {
+      "sha256": "cd43adfb16cecb4eb7fb90be111b39b866a6b1be093560ec89d55cb0623643fd",
+      "bytes": 2583
+    },
+    "initial_dataset.npz": {
+      "sha256": "a6a94dacd9872955f2fa81f7c0ffca43c4424f8de19cef1c3e061dffea519544",
+      "bytes": 151023
+    },
+    "interactions.jsonl": {
+      "sha256": "d3c539c9ded96ee668db38a63d4cfbae6e0a81bd3516e22ce859705ded97adfe",
+      "bytes": 1264
+    },
+    "runtime.json": {
+      "sha256": "a8243ddab2e08c4c2d12b51e439dc877a8a6626e41eb51ff5f367ffb1a0bc751",
+      "bytes": 229
+    },
+    "selected_source.json": {
+      "sha256": "c96edf67664c6cb734cdbfa2522fe74ef21f38807458ba2db9d24136f29b25b9",
+      "bytes": 1735
+    },
+    "status.json": {
+      "sha256": "d727c0a733910c13a2e763a34336f7df20ff4cfd3ca8844e46d4990afe7838c7",
+      "bytes": 7918
+    },
+    "teacher_evaluation.json": {
+      "sha256": "645dfd5ff1a1e6e07d9ba488fd7ba73bff4dd214237d393b90f637f95df65065",
+      "bytes": 5185
+    }
+  },
+  "teacher_sha256": "a9299654d0246f109566d89746049a3c4d18ef522fd698cade0c09a48ef1e39a"
+}
