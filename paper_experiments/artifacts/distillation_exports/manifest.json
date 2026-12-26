@@ -4430,7 +4430,73 @@
       "student_seed": 4,
       "algorithm": "uniform DAgger",
       "teacher": "../expert_models/teacher_exports/halfcheetah/16x16/seed_7/best"
+    },
+    {
+      "run": "compact_cpu_actor32_five_students/ant/32/teacher_seed_4/student_seed_3",
+      "suite": "compact_cpu_actor32_five_students",
+      "environment": "ant",
+      "architecture": "32",
+      "teacher_seed": 4,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/ant/32/seed_4/best"
+    },
+    {
+      "run": "compact_cpu_actor32_five_students/ant/32/teacher_seed_5/student_seed_3",
+      "suite": "compact_cpu_actor32_five_students",
+      "environment": "ant",
+      "architecture": "32",
+      "teacher_seed": 5,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/ant/32/seed_5/best"
+    },
+    {
+      "run": "compact_cpu_actor32_five_students/ant/32/teacher_seed_6/student_seed_3",
+      "suite": "compact_cpu_actor32_five_students",
+      "environment": "ant",
+      "architecture": "32",
+      "teacher_seed": 6,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/ant/32/seed_6/best"
+    },
+    {
+      "run": "compact_cpu_actor32_five_students/halfcheetah/32/teacher_seed_4/student_seed_3",
+      "suite": "compact_cpu_actor32_five_students",
+      "environment": "halfcheetah",
+      "architecture": "32",
+      "teacher_seed": 4,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/halfcheetah/32/seed_4/best"
+    },
+    {
+      "run": "compact_cpu_actor32_five_students/halfcheetah/32/teacher_seed_6/student_seed_3",
+      "suite": "compact_cpu_actor32_five_students",
+      "environment": "halfcheetah",
+      "architecture": "32",
+      "teacher_seed": 6,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/halfcheetah/32/seed_6/best"
+    },
+    {
+      "run": "compact_cpu_actor32_five_students/halfcheetah/32/teacher_seed_7/student_seed_3",
+      "suite": "compact_cpu_actor32_five_students",
+      "environment": "halfcheetah",
+      "architecture": "32",
+      "teacher_seed": 7,
+      "student_seed": 3,
+      "algorithm": "uniform DAgger",
+      "teacher": "../expert_models/teacher_exports/halfcheetah/32/seed_7/best"
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "source": "/home/giorgianadizar/PycharmProjects/genepax/paper_experiments/artifacts/distillation/compact_cpu_actor32_five_students/ant/32/teacher_seed_7/student_seed_3",
+      "status": "running",
+      "smoke": false
+    }
+  ]
 }
