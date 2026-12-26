@@ -1,0 +1,54 @@
+{
+  "job": {
+    "environment": "walker2d_v5_friction",
+    "architecture": "32",
+    "teacher_seed": 0,
+    "teacher_checkpoint": "../../../../../../expert_models/teacher_exports/walker2d_v5_friction/32/seed_0/best",
+    "teacher_sha256": "9bceb30fe3e80de532d9557a768006ef5cfb39790ec8526844356666200a2f65",
+    "episode_length": 1000
+  },
+  "seed": 3,
+  "algorithm": "uniform DAgger",
+  "features": 16,
+  "nodes": 50,
+  "iterations": 10,
+  "generations": 100,
+  "population": 100,
+  "selection_episodes": 10,
+  "gate_episodes": 100,
+  "test_episodes": 100,
+  "bootstrap_rows": 10000,
+  "train_fraction": 0.8,
+  "collection_episodes": 20,
+  "horizon": 1000,
+  "cma_generations": 200,
+  "cma_population": 32,
+  "cma_action_rms": 0.02,
+  "smoke": false,
+  "selection_seed": 90000,
+  "validation_seed": 6200000,
+  "test_seed": 6300000,
+  "bootstrap_seed": 10100000,
+  "collection_seed": 10200000,
+  "stopping": "Student mean >= teacher mean on identical fixed validation resets; no tolerance",
+  "evaluation": "Validation is used for stopping/selection; separate test episodes never select policies",
+  "replay": "Aggregate all student-visited states; teacher labels; uniform weights; refit from scratch",
+  "platform": "cpu",
+  "action_groups": [
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "stage_budgets": [
+    5,
+    5
+  ],
+  "order": "left_right"
+}
